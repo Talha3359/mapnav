@@ -1,0 +1,33 @@
+{
+  "name": "mapnav",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "cross-env DATABASE_URL=\"file:./dev.db\" AUTH_SECRET=\"dev-mapnav-secret\" next dev",
+    "build": "cross-env DATABASE_URL=\"file:./dev.db\" AUTH_SECRET=\"dev-mapnav-secret\" next build",
+    "start": "cross-env DATABASE_URL=\"file:./dev.db\" AUTH_SECRET=\"dev-mapnav-secret\" next start",
+    "lint": "next lint",
+    "prisma:generate": "cross-env DATABASE_URL=\"file:./dev.db\" AUTH_SECRET=\"dev-mapnav-secret\" prisma generate",
+    "prisma:migrate:init": "cross-env DATABASE_URL=\"file:./dev.db\" AUTH_SECRET=\"dev-mapnav-secret\" prisma migrate dev --name init",
+    "prisma:studio": "cross-env DATABASE_URL=\"file:./dev.db\" AUTH_SECRET=\"dev-mapnav-secret\" prisma studio"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "bcrypt": "^5.1.1",
+    "framer-motion": "^11.11.17",
+    "next": "14.2.15",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "stripe": "^14.25.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^2.1.4",
+    "@tailwindcss/postcss": "^4",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "14.2.15",
+    "prisma": "^5.22.0",
+    "tailwindcss": "^4"
+  }
+}

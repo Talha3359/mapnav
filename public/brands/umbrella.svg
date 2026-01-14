@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="40" viewBox="0 0 230 40" fill="none">
+  <path d="M14 11c6.5 0 11 3.5 11 9H3c0-5.5 4.5-9 11-9Z" fill="currentColor" opacity="0.9"/>
+  <path d="M14 20v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M14 29c0 3 4 3 4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <text x="34" y="26" fill="currentColor" font-size="18" font-weight="700" letter-spacing="0.35" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial">UMBRELLA</text>
+</svg>

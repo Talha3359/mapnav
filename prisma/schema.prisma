@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  name          String
+  email         String   @unique
+  password_hash String
+  created_at    DateTime @default(now())
+
+  sessions      Session[]
+
+  @@map("users")
+}
+
+model Session {
+  id         String   @id
+  user_id    Int
+  created_at DateTime @default(now())
+  expires_at DateTime
+
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@map("sessions")
+}
+
+model Admin {
+  id            Int            @id @default(autoincrement())
+  email         String         @unique
+  password_hash String
+  created_at    DateTime       @default(now())
+
+  sessions      AdminSession[]
+
+  @@map("admins")
+}
+
+model AdminSession {
+  id         String   @id
+  admin_id   Int
+  created_at DateTime @default(now())
+  expires_at DateTime
+
+  admin      Admin    @relation(fields: [admin_id], references: [id], onDelete: Cascade)
+
+  @@index([admin_id])
+  @@map("admin_sessions")
+}
+
+model Payment {
+  id                 Int      @id @default(autoincrement())
+  stripe_session_id  String   @unique
+  user_id            Int?
+  user_email         String?
+  plan_id            String
+  mode               String
+  amount             Int?
+  currency           String?
+  status             String
+  created_at         DateTime @default(now())
+
+  @@index([user_id])
+  @@map("payments")
+}
